@@ -70,6 +70,23 @@ export default function Footer() {
               <span className="text-white/35 underline">Verify on Quality Check</span>
             </span>
           </a>
+          {/* LegitScript certification seal — markup as issued by LegitScript. Must stay a plain
+              <img> hotlinked from static.legitscript.com (allowed in img-src, next.config.mjs). */}
+          <a
+            href="https://www.legitscript.com/websites/?checker_keywords=fortworthwellness.org"
+            target="_blank"
+            rel="noopener"
+            title="Verify LegitScript Approval for www.fortworthwellness.org"
+            className="mt-4 inline-block w-fit rounded-lg transition-opacity hover:opacity-80 focus:outline-none focus-visible:ring-2 focus-visible:ring-sand-light"
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="https://static.legitscript.com/seals/52045272.png"
+              alt="Verify Approval for www.fortworthwellness.org"
+              width={73}
+              height={79}
+            />
+          </a>
           <p className="mt-5 text-xs text-white/40">
             Established {site.founded} · {site.beds} licensed beds
           </p>

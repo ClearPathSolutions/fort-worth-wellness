@@ -66,6 +66,8 @@ const CSP_DIRECTIVES = {
     // Today's actual cover host — an author-supplied Unsplash URL. Post covers can point at any
     // host the author uploaded to, so this list is the ceiling on what a post can display.
     'https://images.unsplash.com',
+    // LegitScript certification seal in the footer (must be hotlinked from LegitScript).
+    'https://static.legitscript.com',
     'https://264810.tctm.co',
     'https://www.googletagmanager.com',
     'https://www.google.com',
