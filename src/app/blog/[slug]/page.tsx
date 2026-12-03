@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { getAllPosts, getPost, formatDate, getUnifiedPosts } from '@/lib/posts';
 import { getClarionPost } from '@/lib/clarion';
-import { breadcrumbSchema, pageMeta } from '@/lib/seo';
+import { blogPostTitle, breadcrumbSchema, pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
 import PostImage from '@/components/PostImage';
 import CTABand from '@/components/CTABand';
@@ -34,8 +34,10 @@ async function resolvePost(slug: string) {
 export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
   const post = await resolvePost(params.slug);
   if (!post) return { title: 'Article Not Found' };
+  // SEO title when set, else the H1; brand only within 60 chars (ClickUp 1dfjb8tm5yn).
   return pageMeta({
-    title: post.seoTitle ?? post.title,
+    title: blogPostTitle(post.title, post.seoTitle),
+    absoluteTitle: true,
     description: post.excerpt,
     path: `/blog/${post.slug}/`,
     image: post.image || undefined,
