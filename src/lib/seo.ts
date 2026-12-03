@@ -19,6 +19,22 @@ import { CORRECTIONS_ANCHOR, EDITORIAL_POLICY_URL, editorialPolicyReady } from '
  */
 const TITLE_SUFFIX = ` | ${site.name}`;
 
+/** Longest blog-post <title> we aim for (ClickUp 1dfjb8tm5yn). */
+export const BLOG_TITLE_MAX = 60;
+
+/**
+ * Finished <title> for a blog post: the SEO title when set (local seoTitle or Clarion's
+ * meta_title), else the H1. Any brand already on it is stripped, then ' | Fort Worth Wellness
+ * Center' is added only if the result stays within 60 chars. Never truncated, never "…".
+ * Pass to pageMeta with absoluteTitle so <title> and og:title carry the same string.
+ */
+export function blogPostTitle(h1: string, seoTitle?: string | null): string {
+  const base = (seoTitle?.trim() || h1)
+    .replace(/\s*[|–—-]\s*Fort Worth Wellness( Center)?\s*$/i, '')
+    .trim();
+  return `${base}${TITLE_SUFFIX}`.length <= BLOG_TITLE_MAX ? `${base}${TITLE_SUFFIX}` : base;
+}
+
 export function pageMeta(opts: {
   title: string;
   description: string;

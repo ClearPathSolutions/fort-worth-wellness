@@ -157,6 +157,8 @@ export async function getClarionPost(slug: string): Promise<Post | null> {
     slug: p.slug,
     title: p.title,
     date: p.published_at || '',
+    // Clarion's meta_title (blog writer), kept apart from the H1 (ClickUp 1dfjb8tm5yn).
+    ...(p.seo_meta?.title?.trim() ? { seoTitle: p.seo_meta.title.trim() } : {}),
     excerpt: p.excerpt || p.seo_meta?.description || '',
     image: p.cover_image_url ? onSiteImage(p.cover_image_url) : FALLBACK_COVER,
     ...(altOf(p.cover_image_alt) ? { imageAlt: altOf(p.cover_image_alt) } : {}),
