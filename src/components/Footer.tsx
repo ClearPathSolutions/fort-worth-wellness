@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { services, site, social } from '@/lib/site';
 import { editorialPolicyServed, EDITORIAL_POLICY_PATH } from '@/lib/editorial';
 import { Facebook, Instagram, Linkedin, Mail, Phone, Pin, Star } from '@/components/icons';
+import CorrespondenceDisclaimer from '@/components/CorrespondenceDisclaimer';
 
 // Keyed by `social[].icon` in site.ts, so a profile added there renders here with no
 // further wiring. Typed against those keys: add a profile with an unknown icon and this
@@ -200,6 +201,14 @@ export default function Footer() {
             </li>
           </ul>
         </div>
+      </div>
+
+      <div className="container-wide pb-12">
+        <CorrespondenceDisclaimer
+          variant="compact"
+          headingLevel={3}
+          className="max-w-4xl border-t border-white/10 pt-8"
+        />
       </div>
 
       <div className="border-t border-white/10">

@@ -6,6 +6,7 @@ import LeadForm from '@/components/LeadForm';
 import InsuranceBand from '@/components/InsuranceBand';
 import CTABand from '@/components/CTABand';
 import Reveal from '@/components/ui/Reveal';
+import CorrespondenceDisclaimer from '@/components/CorrespondenceDisclaimer';
 import { ArrowRight, Clock, Mail, Phone, Pin, Star } from '@/components/icons';
 
 export const metadata: Metadata = pageMeta({
@@ -73,6 +74,8 @@ export default function ContactPage() {
               </Reveal>
             ))}
           </div>
+
+          <CorrespondenceDisclaimer variant="full" className="mt-10" />
 
           {/* Form + map */}
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
