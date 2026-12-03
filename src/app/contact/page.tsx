@@ -75,8 +75,6 @@ export default function ContactPage() {
             ))}
           </div>
 
-          <CorrespondenceDisclaimer variant="full" className="mt-10" />
-
           {/* Form + map */}
           <div className="mt-14 grid gap-8 lg:grid-cols-2">
             {/* The form card used to sit inside a `bg-cream-deep p-2` box, which drew an 8px
@@ -163,6 +161,8 @@ export default function ContactPage() {
               </div>
             </Reveal>
           </div>
+
+          <CorrespondenceDisclaimer variant="full" className="mt-14" />
         </div>
       </section>
 
