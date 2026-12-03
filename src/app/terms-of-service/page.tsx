@@ -3,6 +3,7 @@ import JsonLd from '@/components/JsonLd';
 import { breadcrumbSchema, pageMeta } from '@/lib/seo';
 import Link from 'next/link';
 import { site } from '@/lib/site';
+import { DISCLAIMER_HEADING, DISCLAIMER_PARAGRAPHS } from '@/components/CorrespondenceDisclaimer';
 
 // Standard network terms of service (legal-pages package, 2026-10-27). The approved wording
 // is shared across every site; only facility facts differ.
@@ -83,6 +84,15 @@ export default function TermsOfServicePage() {
             <p>THE FORT WORTH WELLNESS CENTER ENTITIES’ MAXIMUM AGGREGATE LIABILITY TO YOU FOR LOSSES OR DAMAGES THAT YOU SUFFER IN CONNECTION WITH THIS WEBSITE OR THESE TERMS IS LIMITED TO THE GREATER OF (i) THE AMOUNT PAID, IF ANY, BY YOU TO THE FORT WORTH WELLNESS CENTER ENTITIES IN CONNECTION WITH THIS WEBSITE IN THE 12 MONTHS PRIOR TO THE ACTION GIVING RISE TO LIABILITY, OR (ii) $100.</p>
             <p>THE FORT WORTH WELLNESS CENTER ENTITIES DISCLAIM LIABILITY FOR ANY (i) INDIRECT, SPECIAL, INCIDENTAL, PUNITIVE, EXEMPLARY, RELIANCE, OR CONSEQUENTIAL DAMAGES, (ii) LOSS OF PROFITS, (iii) BUSINESS INTERRUPTION, (iv) REPUTATIONAL HARM, OR (v) LOSS OF INFORMATION OR DATA, ARISING FROM YOUR USE OF THIS WEBSITE.</p>
             <p>THESE TERMS GOVERN YOUR USE OF THIS WEBSITE ONLY. THEY DO NOT LIMIT ANY RIGHTS OR REMEDIES YOU HAVE IN CONNECTION WITH TREATMENT OR OTHER SERVICES YOU RECEIVE FROM FORT WORTH WELLNESS CENTER, WHICH ARE GOVERNED BY APPLICABLE LAW AND ANY AGREEMENTS YOU ENTER INTO AT ADMISSION.</p>
+
+            {/* Correspondence disclaimer: copy lives in components/CorrespondenceDisclaimer.tsx.
+                The footer links to this id. */}
+            <h2 id="electronic-communications-disclaimer" className="scroll-mt-[calc(var(--header-h)+1rem)]">
+              {DISCLAIMER_HEADING}
+            </h2>
+            {DISCLAIMER_PARAGRAPHS.map((p) => (
+              <p key={p.slice(0, 24)}>{p}</p>
+            ))}
 
             <h2>Governing Law and Venue</h2>
             <p>The laws of the State of Texas will govern these terms, as well as any claim, cause of action or dispute that might arise between you and Fort Worth Wellness Center relating to this website (a “Claim”), without regard to conflict of law provisions. FOR ANY CLAIM BROUGHT BY EITHER PARTY, YOU AGREE TO SUBMIT AND CONSENT TO THE PERSONAL AND EXCLUSIVE JURISDICTION IN, AND THE EXCLUSIVE VENUE OF, THE STATE AND FEDERAL COURTS LOCATED WITHIN THE STATE OF TEXAS.</p>
