@@ -16,8 +16,8 @@
  * The approach here is deliberately **not** the URL-rewriting shim (restore the campaign into
  * `location.search` on later pageviews so the vendor script finds it). That shim is less code,
  * but on this site it would stamp a persistent ad-click id onto internal URLs such as
- * `/treatment/dual-diagnosis` — and GTM and CTM are both on the page reading `location.href`.
- * Joining a click identifier to a treatment-page path inside two third-party tools is exactly
+ * `/treatment/dual-diagnosis` — and CTM is on the page reading `location.href`.
+ * Joining a click identifier to a treatment-page path inside a third-party tool is exactly
  * the pattern behind the HHS OCR tracking-technologies bulletin; see the note beside
  * `analytics` in `lib/site.ts`, which is already explicit that the *path* is the sensitive part
  * of this site. So attribution is carried in the submission payload instead, where it goes to

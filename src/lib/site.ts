@@ -117,16 +117,14 @@ export const clarion = {
  * Third-party measurement.
  *
  * Note what this changes about the site's privacy posture — see the note beside `<Analytics />`
- * in `app/layout.tsx`. Both tags below set first-party cookies and both can associate a visitor
+ * in `app/layout.tsx`. The tag below sets first-party cookies and can associate a visitor
  * with the URL they are on, and on this site the URL is the sensitive part: a request for
  * `/treatment/dual-diagnosis` is a health inference about the person making it. That is the
  * pattern behind the HHS OCR bulletin on tracking technologies and the FTC's actions against
  * BetterHelp and GoodRx. Owner's call, made knowingly — but it is a decision, not a default,
- * and anything added to the GTM container inherits it without further review.
+ * and any tag added later inherits it without further review.
  */
 export const analytics = {
-  /** Google Tag Manager container. */
-  gtmId: process.env.NEXT_PUBLIC_GTM_ID || 'GTM-TC7PQ4LR',
   /**
    * CallTrackingMetrics. `t.js` performs dynamic number insertion — it rewrites the numbers
    * rendered from `site.phone` so calls can be attributed to a source. Supplied as a

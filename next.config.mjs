@@ -14,11 +14,9 @@
  * Clarion post, /admissions/ and /contact/, recording every request by resource type. If you
  * add a tag, re-run that crawl and extend the list, or the tag will half-load.
  *
- * ‼️ Note what the crawl found, because it is not in this repo: the GTM container
- * (GTM-TC7PQ4LR) has since loaded GA4, Google Ads, DoubleClick and **Microsoft Clarity**, a
- * session-recording and heatmap tool. Clarity can capture interaction with the intake form on a
- * behavioural-health site. Nobody has to touch this repo to add more. See the note beside
- * `analytics` in `lib/site.ts`.
+ * Google Tag Manager (GTM-TC7PQ4LR) was removed at the owner's request, and with it the origins
+ * of everything the container loaded (GA4, Google Ads, DoubleClick, Microsoft Clarity). If a tag
+ * manager or pixel is ever re-added, re-run the crawl above and extend the list.
  *
  * MODE. Defaults to `Content-Security-Policy-Report-Only`, which reports violations without
  * enforcing them, so a missed origin costs a console warning instead of an admissions enquiry.
@@ -32,9 +30,10 @@ const CSP_DIRECTIVES = {
   'frame-ancestors': ["'self'"],
   // Forms submit via fetch (see LeadForm), never a native POST, so 'self' is not restrictive.
   'form-action': ["'self'"],
-  // 'unsafe-inline' and 'unsafe-eval' are required by Google Tag Manager, which also injects 13
-  // inline scripts on this page. They blunt what a script-src can defend against; the policy is
-  // still worth having for the other directives, but do not read this as XSS-proof.
+  // 'unsafe-inline' and 'unsafe-eval' were originally added for Google Tag Manager (since
+  // removed). They are kept until a report-only deploy confirms Next's inline bootstrap, Clarion
+  // and CTM run without them; they blunt what a script-src can defend against, so do not read
+  // this policy as XSS-proof.
   //
   // Expect `script-src-elem` violations for `http://264810.tctm.co/...` when running the dev
   // server over http, and do not "fix" them by adding a bare host here. CTM's t.js injects a
@@ -47,11 +46,6 @@ const CSP_DIRECTIVES = {
     "'unsafe-eval'",
     'https://264810.tctm.co',
     'https://www.clarionlabs.ai',
-    'https://www.googletagmanager.com',
-    'https://googleads.g.doubleclick.net',
-    'https://www.googleadservices.com',
-    'https://scripts.clarity.ms',
-    'https://www.clarity.ms',
   ],
   // Clarion's widget injects its own stylesheet at runtime, hence 'unsafe-inline'.
   'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
@@ -69,33 +63,16 @@ const CSP_DIRECTIVES = {
     // LegitScript certification seal in the footer (must be hotlinked from LegitScript).
     'https://static.legitscript.com',
     'https://264810.tctm.co',
-    'https://www.googletagmanager.com',
-    'https://www.google.com',
-    'https://www.google-analytics.com',
-    'https://googleads.g.doubleclick.net',
-    'https://stats.g.doubleclick.net',
-    'https://c.clarity.ms',
-    'https://c.bing.com',
   ],
   'connect-src': [
     "'self'",
     'https://api.clarionlabs.ai',
     'https://www.clarionlabs.ai',
     'https://264810.tctm.co',
-    'https://www.googletagmanager.com',
-    'https://analytics.google.com',
-    'https://www.google-analytics.com',
-    'https://stats.g.doubleclick.net',
-    'https://ad.doubleclick.net',
-    'https://www.google.com',
-    'https://l.clarity.ms',
-    'https://*.clarity.ms',
   ],
-  // CTM can embed a FormReactor and GTM uses a noscript iframe; both need a home here.
+  // CTM can embed a FormReactor and Clarion frames its widget; both need a home here.
   'frame-src': [
     "'self'",
-    'https://www.googletagmanager.com',
-    'https://td.doubleclick.net',
     'https://264810.tctm.co',
     'https://*.clarionlabs.ai',
   ],
