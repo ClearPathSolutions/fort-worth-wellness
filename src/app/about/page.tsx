@@ -221,6 +221,17 @@ export default async function AboutPage() {
             <p className="mx-auto max-w-xl text-sm text-white/55">{teamScopeNote}</p>
           </Reveal>
 
+          {/* Links the team page from /about as well as /team (site audit, ClickUp 1dfjb8ttb0b). */}
+          <Reveal className="mt-6 text-center" delay={130}>
+            <p className="mx-auto max-w-xl text-white/75">
+              Our clinical team works alongside{' '}
+              <Link href="/team/casey-hyatt/" className="font-semibold text-white underline underline-offset-2 hover:text-sand-light">
+                Casey Hyatt
+              </Link>
+              , Director of Family Services, to support the families of the people we serve.
+            </p>
+          </Reveal>
+
           {/* Withheld in production until the policy is signed off (see `lib/editorial.ts`). */}
           {editorialPolicyServed && (
             <Reveal className="mt-6 text-center" delay={140}>

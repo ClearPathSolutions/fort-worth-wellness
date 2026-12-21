@@ -13,6 +13,7 @@ import { ArrowRight, Clock, Phone } from '@/components/icons';
 import ArticleByline from '@/components/ArticleByline';
 import { articleSchema, getByline } from '@/lib/byline';
 import { cleanCmsHtml } from '@/lib/cmsHtml';
+import { h1Overrides } from '@/lib/h1-overrides';
 
 // New Clarion posts appear without a redeploy; unknown slugs render on demand.
 export const revalidate = 300;
@@ -79,7 +80,7 @@ export default async function PostPage({ params }: { params: { slug: string } })
             </nav>
             {/* Capped to the article measure below it — the page frame is 1360 wide, and an
                 uncapped post title runs the full width and no longer lines up with the body. */}
-            <h1 className="max-w-3xl text-3xl leading-[1.15] !text-white sm:text-4xl lg:text-[2.9rem]">{post.title}</h1>
+            <h1 className="max-w-3xl text-3xl leading-[1.15] !text-white sm:text-4xl lg:text-[2.9rem]">{h1Overrides[post.slug] ?? post.title}</h1>
             {/* Editorial-policy byline, directly under the H1. Colours follow the dark hero. */}
             <div className="max-w-3xl text-white/80">
               <ArticleByline byline={byline} />

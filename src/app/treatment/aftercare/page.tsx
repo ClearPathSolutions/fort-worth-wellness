@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { pageMeta } from '@/lib/seo';
 import { site } from '@/lib/site';
 import PageHero from '@/components/PageHero';
@@ -76,6 +77,14 @@ export default function AftercarePage() {
             <p>
               Aftercare is where progress gets protected. Through clinician-led sessions, community
               events, and digital connection, you're never alone in your journey.
+            </p>
+            {/* Second internal link to the team page (site audit, ClickUp 1dfjb8ttb0b). */}
+            <p>
+              Families are supported through treatment and aftercare by{' '}
+              <Link href="/team/casey-hyatt/" className="font-semibold text-steel underline underline-offset-2 hover:text-ink">
+                Casey Hyatt
+              </Link>
+              , Director of Family Services.
             </p>
           </>
         }
